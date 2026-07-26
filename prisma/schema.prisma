@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Connection URLs moved to prisma.config.ts for Prisma v7
+}
+
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  password  String
+  createdAt DateTime  @default(now())
+  apiKeys   ApiKey[]
+}
+
+model Plan {
+  id          String   @id @default(uuid())
+  name        String   @unique   // e.g. "FREE", "PRO"
+  capacity    Int                // max tokens in bucket
+  refillRate  Int                // tokens added per second
+  apiKeys     ApiKey[]
+}
+
+model ApiKey {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  planId    String
+  plan      Plan     @relation(fields: [planId], references: [id])
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

@@ -1,4 +1,54 @@
+
+/src/generated/prisma
+
+
+# Dependencies
 node_modules/
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Build output
 dist/
 build/
+coverage/
+
+# Next.js
+.next/
+out/
+
+# Vite
+.vite/
+
+# Cache
+.cache/
+.turbo/
+.parcel-cache/
+
+# Prisma Studio
+.prisma/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Local SQLite databases (if used)
+*.db
+*.db-journal
