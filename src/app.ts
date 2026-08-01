@@ -1,5 +1,7 @@
 import express from 'express';
 import authRoutes from './routes/authRoutes';
+import keyRoutes from './routes/keyRoutes';
+import protectedRoutes from './routes/protectedRoutes';
 
 const app = express();
 
@@ -10,5 +12,7 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/auth', authRoutes);
+app.use('/keys', keyRoutes);
+app.use('/protected', protectedRoutes);
 
 export default app;
